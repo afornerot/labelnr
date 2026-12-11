@@ -1,0 +1,20 @@
+# Plan d'action
+
+{% for actionPlan in actionPlans %}
+## {{ actionPlan.title }}
+
+**Échéance** : {{ actionPlan.deadline ? actionPlan.deadline|date('m/Y') : '—' }}
+**Statut** : {{ actionPlan.status.label }}
+**Avancement** : {{ actionPlan.progress }}%
+{% if actionPlan.pas|length > 0 %}
+**PA** : {% for pa in actionPlan.pas %}{{ pa.code }}{{ not loop.last ? ', ' : '' }}{% endfor %}
+{% endif %}
+{% if actionPlan.description %}
+
+{{ actionPlan.description|trim }}
+{% endif %}
+
+{% if not loop.last %}
+---
+{% endif %}
+{% endfor %}

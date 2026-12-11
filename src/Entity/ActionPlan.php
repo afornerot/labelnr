@@ -17,9 +17,6 @@ class ActionPlan
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column]
-    private ?int $priority = null;
-
     #[ORM\Column(length: 255)]
     private ?string $title = null;
 
@@ -38,35 +35,26 @@ class ActionPlan
     #[ORM\Column(type: Types::DATETIME_MUTABLE)]
     private ?\DateTime $updatedAt = null;
 
+    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    private ?\DateTime $deadline = null;
+
     /**
-     * @var Collection<int, TIR>
+     * @var Collection<int, PA>
      */
-    #[ORM\ManyToMany(targetEntity: TIR::class, inversedBy: 'actionPlans')]
-    #[ORM\JoinTable(name: 'action_plan_tir')]
-    private Collection $tirs;
+    #[ORM\ManyToMany(targetEntity: PA::class, inversedBy: 'actionPlans')]
+    #[ORM\JoinTable(name: 'action_plan_pa')]
+    private Collection $pas;
 
     public function __construct()
     {
         $this->createdAt = new \DateTime();
         $this->updatedAt = new \DateTime();
-        $this->tirs = new ArrayCollection();
+        $this->pas = new ArrayCollection();
     }
 
     public function getId(): ?int
     {
         return $this->id;
-    }
-
-    public function getPriority(): ?int
-    {
-        return $this->priority;
-    }
-
-    public function setPriority(int $priority): static
-    {
-        $this->priority = $priority;
-
-        return $this;
     }
 
     public function getTitle(): ?string
@@ -141,26 +129,38 @@ class ActionPlan
         return $this;
     }
 
-    /**
-     * @return Collection<int, TIR>
-     */
-    public function getTirs(): Collection
+    public function getDeadline(): ?\DateTime
     {
-        return $this->tirs;
+        return $this->deadline;
     }
 
-    public function addTir(TIR $tir): static
+    public function setDeadline(?\DateTime $deadline): static
     {
-        if (!$this->tirs->contains($tir)) {
-            $this->tirs->add($tir);
+        $this->deadline = $deadline;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, PA>
+     */
+    public function getPas(): Collection
+    {
+        return $this->pas;
+    }
+
+    public function addPa(PA $pa): static
+    {
+        if (!$this->pas->contains($pa)) {
+            $this->pas->add($pa);
         }
 
         return $this;
     }
 
-    public function removeTir(TIR $tir): static
+    public function removePa(PA $pa): static
     {
-        $this->tirs->removeElement($tir);
+        $this->pas->removeElement($pa);
 
         return $this;
     }

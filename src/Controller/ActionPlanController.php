@@ -34,6 +34,21 @@ class ActionPlanController extends AbstractController
         ]);
     }
 
+    #[Route('/action-plan/export', name: 'app_admin_action_plan_export', methods: ['GET'])]
+    public function export(): Response
+    {
+        $actionPlans = $this->actionPlanRepository->findAll();
+
+        $content = $this->renderView('action_plan/export.md.twig', [
+            'actionPlans' => $actionPlans,
+        ]);
+
+        return new Response($content, 200, [
+            'Content-Type' => 'text/markdown; charset=UTF-8',
+            'Content-Disposition' => 'attachment; filename="action-plan.md"',
+        ]);
+    }
+
     #[Route('/action-plan/submit', name: 'app_admin_action_plan_submit')]
     public function submit(Request $request): Response
     {

@@ -38,6 +38,12 @@ class PA
     #[ORM\OneToMany(targetEntity: TIR::class, mappedBy: 'pa', orphanRemoval: true)]
     private Collection $tirs;
 
+    /**
+     * @var Collection<int, ActionPlan>
+     */
+    #[ORM\ManyToMany(targetEntity: ActionPlan::class, mappedBy: 'pas')]
+    private Collection $actionPlans;
+
     #[ORM\Column(length: 10, unique: true)]
     private ?string $code = null;
 
@@ -54,6 +60,7 @@ class PA
     {
         $this->evidences = new ArrayCollection();
         $this->tirs = new ArrayCollection();
+        $this->actionPlans = new ArrayCollection();
     }
 
     public function getScore(): ?float
@@ -154,6 +161,33 @@ class PA
             if ($tir->getPa() === $this) {
                 $tir->setPa(null);
             }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, ActionPlan>
+     */
+    public function getActionPlans(): Collection
+    {
+        return $this->actionPlans;
+    }
+
+    public function addActionPlan(ActionPlan $actionPlan): static
+    {
+        if (!$this->actionPlans->contains($actionPlan)) {
+            $this->actionPlans->add($actionPlan);
+            $actionPlan->addPa($this);
+        }
+
+        return $this;
+    }
+
+    public function removeActionPlan(ActionPlan $actionPlan): static
+    {
+        if ($this->actionPlans->removeElement($actionPlan)) {
+            $actionPlan->removePa($this);
         }
 
         return $this;

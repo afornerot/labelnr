@@ -52,21 +52,21 @@
             <table class="table table-sm table-striped">
                 <thead>
                     <tr>
-                        <th>Prio</th>
+                        <th>Échéance</th>
                         <th>Action</th>
-                        <th>TIRs</th>
+                        <th>PA</th>
                         <th>Statut</th>
                         <th>%</th>
                     </tr>
                 </thead>
                 <tbody>
-                    {% for actionPlan in actionPlans|sort((a, b) => a.priority <=> b.priority) %}
+                    {% for actionPlan in actionPlans %}
                     <tr>
-                        <td class="text-center">P{{actionPlan.priority}}</td>
+                        <td class="text-center">{{actionPlan.deadline ? actionPlan.deadline|date('m/Y') : ''}}</td>
                         <td>{{actionPlan.title}}</td>
                         <td>
-                            {% for tir in actionPlan.tirs %}
-                                <span class="badge bg-info me-1">{{tir.code}}</span>
+                            {% for pa in actionPlan.pas %}
+                                <span class="badge bg-info me-1">{{pa.code}}</span>
                             {% endfor %}
                         </td>
                         <td class="text-center">
