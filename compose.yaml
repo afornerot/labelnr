@@ -17,7 +17,7 @@ services:
       dockerfile: ./misc/docker/Dockerfile
     container_name: labelnr
     restart: unless-stopped  
-    image: reg.cadoles.com/envole/labelnr
+    image: registry.terium.org/nine/labelnr
     depends_on: 
       - mariadb
     ports:
